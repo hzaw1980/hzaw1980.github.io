@@ -15,7 +15,9 @@
     {"@type": "Question", "name": "Why did my object disappear in Blender?", "acceptedAnswer": {"@type": "Answer", "text": "Usually it is hidden, not deleted (Alt+H to unhide all), or you are stuck in Local View (press / again to escape), or the view jumped far from it (use View > Frame Selected)."}},
     {"@type": "Question", "name": "Why is my material grey in Blender?", "acceptedAnswer": {"@type": "Answer", "text": "The material slot exists but was never assigned to the faces. In Edit Mode select all, open the material slot, and click Assign."}},
     {"@type": "Question", "name": "Why is my Blender export the wrong size?", "acceptedAnswer": {"@type": "Answer", "text": "Unapplied scale. The object was scaled in Object Mode but the transform was never applied, so exporters read a different size than the viewport. Apply the scale before exporting."}},
-    {"@type": "Question", "name": "Why is my Blender STL export empty (84 bytes)?", "acceptedAnswer": {"@type": "Answer", "text": "In Blender 5.2 the STL exporter defaults to Render evaluation mode, so an object with Render visibility switched off exports as zero triangles (the file is exactly 84 bytes). Switch the exporter's Viewport/Render dropdown to Viewport, or re-enable the object's camera icon in the Outliner. Verified on Blender 5.2.4."}}
+    {"@type": "Question", "name": "Why is my Blender STL export empty (84 bytes)?", "acceptedAnswer": {"@type": "Answer", "text": "In Blender 5.2 the STL exporter defaults to Render evaluation mode, so an object with Render visibility switched off exports as zero triangles (the file is exactly 84 bytes). Switch the exporter's Viewport/Render dropdown to Viewport, or re-enable the object's camera icon in the Outliner. Verified on Blender 5.2.4."}},
+    {"@type": "Question", "name": "I rendered a still in Blender — where is the saved image?", "acceptedAnswer": {"@type": "Answer", "text": "A single-frame F12 render is not saved to disk automatically. It lives only in the Render window until you choose Image > Save As. Animation renders (Ctrl+F12) are written automatically, but to the Output path — the default is /tmp on Windows in Blender 5.2.4. Verified on 5.2.4: after render() the output folder stayed empty; saving manually wrote a real PNG."}},
+    {"@type": "Question", "name": "Why does my Boolean modifier work in the viewport but not in the render?", "acceptedAnswer": {"@type": "Answer", "text": "The cutter object's Render visibility (camera icon in the Outliner) is switched off. The viewport still shows the cut because viewport visibility is separate. Re-enable the cutter's camera icon. Verified on Blender 5.2.4: with the cutter render-hidden the render had 12 triangles (uncut cube) versus 24 in the viewport; restoring visibility gave 24 in both."}}
   ]
 }
 </script>
@@ -77,6 +79,11 @@
 <p class="check"><b>10-second check:</b> Did you look in <code>/tmp/</code>? On a default Windows setup that's where Blender 5.2.4 writes renders — a path Windows Explorer makes awkward to reach.</p>
 <p class="dir">Shortest direction: set an explicit output path before rendering (Output Properties › Output). One-time, 20 seconds.</p>
 <p class="pit">Manual pit #24 — tested on Blender 5.2.4, Windows</p></div>
+
+<div class="entry"><h3>Rendered a still with F12 — no image file anywhere</h3>
+<p class="check"><b>10-second check:</b> Did you press F12 (one still) or Ctrl+F12 (animation)? A still render is <b>never saved automatically</b> — it only lives in the Render window. Only animation renders write files, and they go to the Output path.</p>
+<p class="dir">Shortest direction: in the Render window, use <b>Image › Save As</b> to write the still. Verified on 5.2.4: after rendering, the output folder was still empty; saving manually wrote a 55 KB PNG. This is by design, not a bug — old tutorials skip it because it feels too obvious.</p>
+<p class="pit">Verified tip (2026-11, tested on 5.2.4) — expansion material</p></div>
 
 <div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Render doesn't match the viewport</a></h3>
 <p class="check"><b>10-second check:</b> You're judging the render against the user view. The camera is the judge — press Numpad 0 and compare again.</p>
@@ -145,6 +152,11 @@
 <p class="dir">Shortest direction: Frame Selected teleports the camera to the object — that's a feature, not a glitch. Rename objects (F2) so the Outliner tells you which cube is which.</p>
 <p class="pit">Manual pits #08 · #09</p></div>
 
+<div class="entry"><h3>Boolean cut shows in viewport but not in the render</h3>
+<p class="check"><b>10-second check:</b> Select the <b>cutter</b> object (the one doing the cutting) and look at its camera icon in the Outliner. If it's crossed out, the Boolean has no geometry to cut with in the render — even though the viewport still shows the hole.</p>
+<p class="dir">Shortest direction: re-enable the cutter's camera icon (Render visibility). Verified on 5.2.4: with the cutter render-hidden, the render had 12 triangles (uncut cube) while the viewport had 24 (cut); re-enabling restored 24 in both. The modifier's own camera toggle did NOT cause this — don't waste time there.</p>
+<p class="pit">Verified tip (2026-11, tested on 5.2.4) — expansion material</p></div>
+
 <h2><span class="fam">Symptom family 3</span>Materials and textures wrong</h2>
 
 <div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Material added but object stays grey</a></h3>
@@ -202,7 +214,7 @@
 <h2><span class="fam">Symptom family 5</span>File trouble and safety nets</h2>
 
 <div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Blender file corrupted — won't open</a></h3>
-<p class="check"><b>10-second check:</b> Is there a <code>.blend1</code> file next to it? That's Blender's automatic backup of the previous save.</p>
+<p class="check"><b>10-second check:</b> Got "Missing DNA block" on load (usually after a power cut or crash)? Is there a <code>.blend1</code> file next to it? That's Blender's automatic backup of the previous save.</p>
 <p class="dir">Shortest direction: rename <code>.blend1</code> to <code>.blend</code> and open it. Then raise the backup count in Preferences › Save &amp; Load.</p>
 <p class="pit">Manual pit #28</p></div>
 
