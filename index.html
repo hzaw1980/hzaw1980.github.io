@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blender Not Working? Find Your Fix by Symptom — Blender Rescue Manual</title>
+<meta name="description" content="Search your Blender problem by what you actually see: render black, object disappeared, material grey, export wrong size, keys dead. 30 beginner pitfalls, each verified on real Blender 5.2.4.">
+<meta name="google-site-verification" content="4uJIl3h4JpELnnv0QCZusGeAbzrYq3Xnt2whQLwPlOc" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Why is my Blender render black?", "acceptedAnswer": {"@type": "Answer", "text": "Most often: no light reaches the camera, the camera faces away, or the object has camera visibility off. On Blender 4.x+ also check the World background strength — AgX color management can leave a faint grey, so zero the World strength to get a true black-to-lit result."}},
+    {"@type": "Question", "name": "Why did my object disappear in Blender?", "acceptedAnswer": {"@type": "Answer", "text": "Usually it is hidden, not deleted (Alt+H to unhide all), or you are stuck in Local View (press / again to escape), or the view jumped far from it (use View > Frame Selected)."}},
+    {"@type": "Question", "name": "Why is my material grey in Blender?", "acceptedAnswer": {"@type": "Answer", "text": "The material slot exists but was never assigned to the faces. In Edit Mode select all, open the material slot, and click Assign."}},
+    {"@type": "Question", "name": "Why is my Blender export the wrong size?", "acceptedAnswer": {"@type": "Answer", "text": "Unapplied scale. The object was scaled in Object Mode but the transform was never applied, so exporters read a different size than the viewport. Apply the scale before exporting."}}
+  ]
+}
+</script>
+<style>
+  :root { --ink:#1a1d23; --mut:#5c6470; --acc:#e8590c; --bg:#ffffff; --card:#f6f7f9; --line:#e3e6ea; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  main { max-width:780px; margin:0 auto; padding:2.5rem 1.2rem 4rem; }
+  header { border-bottom:3px solid var(--ink); padding-bottom:1.4rem; margin-bottom:2rem; }
+  h1 { font-size:1.7rem; line-height:1.25; margin-bottom:.5rem; }
+  .tagline { color:var(--mut); font-size:.98rem; }
+  h2 { font-size:1.15rem; margin:2.2rem 0 .4rem; padding-bottom:.3rem; border-bottom:2px solid var(--line); }
+  h2 .fam { color:var(--acc); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; display:block; }
+  .entry { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; margin:.7rem 0; }
+  .entry h3 { font-size:1rem; margin-bottom:.35rem; }
+  .entry h3 a { color:inherit; text-decoration:none; }
+  .entry h3 a:hover { color:var(--acc); }
+  .check { font-size:.93rem; color:var(--ink); }
+  .check b { color:var(--acc); }
+  .dir { font-size:.9rem; color:var(--mut); margin-top:.3rem; }
+  .pit { display:inline-block; font-size:.75rem; color:var(--mut); margin-top:.45rem; letter-spacing:.03em; }
+  .cta { background:#111418; color:#fff; border-radius:10px; padding:1.5rem 1.4rem; margin-top:2.6rem; }
+  .cta h2 { color:#fff; border-color:#333; margin-top:0; }
+  .cta a { color:#ffb267; }
+  .cta p { margin:.5rem 0; font-size:.95rem; }
+  footer { margin-top:2.5rem; font-size:.85rem; color:var(--mut); border-top:1px solid var(--line); padding-top:1.2rem; }
+  footer a { color:var(--acc); }
+  .how { font-size:.9rem; color:var(--mut); margin-top:1.2rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Blender stopped doing what the tutorial showed? Find it by what you see.</h1>
+  <p class="tagline">30 beginner pitfalls, indexed by symptom — not by menu name. Every fix verified by script on real Blender 5.2.4 LTS. Read the check below in 10 seconds; if it matches, the fix is 3 steps away.</p>
+</header>
+
+<p class="how">How to use this page: scan the section that matches your symptom, run the quick check, follow the shortest direction. Full fixes with exact mouse paths (and the habit that stops it coming back) live in the <a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Blender Rescue Manual</a>.</p>
+
+<h2><span class="fam">Symptom family 1</span>The render looks wrong</h2>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Why is my Blender render black?</a></h3>
+<p class="check"><b>10-second check:</b> Is there any light at all? Is the camera pointing at the object (not away from it)?</p>
+<p class="dir">Shortest direction: fix light first, then camera. Still black after adding a light? On Blender 4.x+ zero the World background strength (Properties › World › Surface) — AgX lifts the default grey, so "deleting the light" alone isn't enough. Three more rarer causes exist: a metallic material reflecting an empty world, flipped normals, or the file was written somewhere you never look.</p>
+<p class="pit">Manual pits #22 · #18 · #02 · #24 — full triage order in the book</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Rendered object is black but the scene renders fine</a></h3>
+<p class="check"><b>10-second check:</b> Does the material have Metallic = 1.0? A perfect mirror reflects the World background — an empty world reflects nothing.</p>
+<p class="dir">Shortest direction: lower Metallic or give the World something to reflect. Chrome needs an environment, not a lamp.</p>
+<p class="pit">Manual pit #18</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Patchy black faces on the model</a></h3>
+<p class="check"><b>10-second check:</b> Black in patches (not the whole image)? That's flipped normals, not lighting.</p>
+<p class="dir">Shortest direction: Edit Mode › select all › Mesh › Normals › Recalculate Outside.</p>
+<p class="pit">Manual pit #02</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Render finished — can't find the saved file</a></h3>
+<p class="check"><b>10-second check:</b> Did you look in <code>/tmp/</code>? On a default Windows setup that's where Blender 5.2.4 writes renders — a path Windows Explorer makes awkward to reach.</p>
+<p class="dir">Shortest direction: set an explicit output path before rendering (Output Properties › Output). One-time, 20 seconds.</p>
+<p class="pit">Manual pit #24 — tested on Blender 5.2.4, Windows</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Render doesn't match the viewport</a></h3>
+<p class="check"><b>10-second check:</b> You're judging the render against the user view. The camera is the judge — press Numpad 0 and compare again.</p>
+<p class="dir">Shortest direction: frame the camera first, then evaluate. Colors also differ since 4.x? That's AgX color management, not a bug.</p>
+<p class="pit">Manual pit #25</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Render is full of noise</a></h3>
+<p class="check"><b>10-second check:</b> Grainy speckle = too few samples, denoise off.</p>
+<p class="dir">Shortest direction: Render Properties › enable Denoise; raise samples only if needed.</p>
+<p class="pit">Manual pit #21</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Render takes forever</a></h3>
+<p class="check"><b>10-second check:</b> Using Cycles for a quick lookdev, or EEVEE for heavy physics?</p>
+<p class="dir">Shortest direction: match the engine to the job — preview in EEVEE, final in Cycles.</p>
+<p class="pit">Manual pit #23</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Transparent background not working on render</a></h3>
+<p class="check"><b>10-second check:</b> Film › Transparent enabled — and you're checking the PNG with an alpha viewer, not a white-background preview?</p>
+<p class="dir">Shortest direction: Render Properties › Film › Transparent, save as PNG (RGBA).</p>
+<p class="pit">Manual pit #26</p></div>
+
+<h2><span class="fam">Symptom family 2</span>Objects and views behaving strangely</h2>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Blender object disappeared — is it deleted?</a></h3>
+<p class="check"><b>10-second check:</b> Press Alt+H. If it reappears, it was hidden, not deleted.</p>
+<p class="dir">Shortest direction: still gone? Press <code>/</code> — if things pop back, you were in Local View. Still nothing? The view jumped; use View › Frame Selected.</p>
+<p class="pit">Manual pits #06 · #12 · #08 — in that probability order</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Stuck in Local View and can't get out</a></h3>
+<p class="check"><b>10-second check:</b> Top bar shows "Local View"? Press <code>/</code> (slash) again to exit.</p>
+<p class="dir">Shortest direction: the same key toggles in and out — most people pressed it by accident and never knew.</p>
+<p class="pit">Manual pit #12</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Copy left an invisible duplicate behind</a></h3>
+<p class="check"><b>10-second check:</b> Did you Shift+D and then right-click to "cancel"? Right-click doesn't cancel — it drops the copy exactly on top of the original.</p>
+<p class="dir">Shortest direction: select the stack, check the Outliner for duplicates, delete the extra. And never right-click to cancel: use Esc or left-click, or delete immediately.</p>
+<p class="pit">Manual pit #01 — included in the free sample chapter</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Copies change together when I edit one</a></h3>
+<p class="check"><b>10-second check:</b> Alt+D duplicates share the same mesh data. Editing one edits all.</p>
+<p class="dir">Shortest direction: Object › Relations › Make Single User › Object &amp; Data.</p>
+<p class="pit">Manual pit #15</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Joined two objects by accident — how to split?</a></h3>
+<p class="check"><b>10-second check:</b> Edit Mode › select the island to separate.</p>
+<p class="dir">Shortest direction: Mesh › Separate › Loose Parts (or By Selection).</p>
+<p class="pit">Manual pit #16</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Model suddenly looks flat and grey</a></h3>
+<p class="check"><b>10-second check:</b> Lost smooth shading? Object context menu › Shade Smooth.</p>
+<p class="dir">Shortest direction: one click. If blocky edges remain, that's shading artifacts — Auto Smooth territory.</p>
+<p class="pit">Manual pit #07</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Model is all sharp edges / blocky</a></h3>
+<p class="check"><b>10-second check:</b> Hard faceting on curved surfaces = flat shading or smoothing artifacts.</p>
+<p class="dir">Shortest direction: Shade Smooth, and if normals look warped, use Shade Auto Smooth.</p>
+<p class="pit">Manual pit #14</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Panel dragged off — layout is broken</a></h3>
+<p class="check"><b>10-second check:</b> Don't hand-repair it. Reset.</p>
+<p class="dir">Shortest direction: File › Defaults › Load Factory Settings is the nuclear option; for layout only, right-click the area junction › join areas back, or load factory UI.</p>
+<p class="pit">Manual pit #11</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Can't find my object — view jumps somewhere random</a></h3>
+<p class="check"><b>10-second check:</b> Select it in the Outliner, then View › Frame Selected.</p>
+<p class="dir">Shortest direction: Frame Selected teleports the camera to the object — that's a feature, not a glitch. Rename objects (F2) so the Outliner tells you which cube is which.</p>
+<p class="pit">Manual pits #08 · #09</p></div>
+
+<h2><span class="fam">Symptom family 3</span>Materials and textures wrong</h2>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Material added but object stays grey</a></h3>
+<p class="check"><b>10-second check:</b> Slot exists ≠ assigned. In Edit Mode, select all (A), pick the slot, click <b>Assign</b>.</p>
+<p class="dir">Shortest direction: the slot was created but never bound to faces — the single most common "material does nothing" case.</p>
+<p class="pit">Manual pit #17 — included in the free sample chapter</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Changing one material changes them all</a></h3>
+<p class="check"><b>10-second check:</b> Object-linked material slots (the "2" icon next to the slot).</p>
+<p class="dir">Shortest direction: click the datablock number to make the material single-user.</p>
+<p class="pit">Manual pit #19</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Can't find the Principled BSDF node</a></h3>
+<p class="check"><b>10-second check:</b> In the Shader Editor press Shift+A › search, or use the node search bar.</p>
+<p class="dir">Shortest direction: it's there — just not in view. Search beats scrolling.</p>
+<p class="pit">Manual pit #20</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Texture stretched after export</a></h3>
+<p class="check"><b>10-second check:</b> Did you Apply Scale and hope it fixes the UVs? It doesn't — scale fixes size, not UV mapping.</p>
+<p class="dir">Shortest direction: re-project UVs (UV Editing › Smart UV Project) or unwrap again after the scale is applied. Verified A/B on Blender 5.2.4: Apply Scale alone leaves the stretch.</p>
+<p class="pit">Verified tip (2026-11, tested on 5.2.4) — expansion material for the next book update</p></div>
+
+<h2><span class="fam">Symptom family 4</span>Pressed a key — nothing happened</h2>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">S / G / R do nothing in Blender</a></h3>
+<p class="check"><b>10-second check:</b> Is the mouse cursor over the 3D viewport? Shortcuts follow the mouse, not the window.</p>
+<p class="dir">Shortest direction: move the mouse into the viewport, then press the key. This one sentence fixes half of all "Blender is broken" panic.</p>
+<p class="pit">Manual pit #03 — a "Start Here" pit in the book</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">F12 does nothing — no render window</a></h3>
+<p class="check"><b>10-second check:</b> Mouse over viewport? Render window might be behind other windows.</p>
+<p class="dir">Shortest direction: Window › Toggle Window Fullscreen, or check the taskbar for a render window that already exists.</p>
+<p class="pit">Manual pit #04</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">N-panel missing in Blender</a></h3>
+<p class="check"><b>10-second check:</b> Press <code>N</code> with the mouse over the viewport — it toggles the sidebar.</p>
+<p class="dir">Shortest direction: if the shortcut fires elsewhere, it's the same mouse-follows rule as pit #03.</p>
+<p class="pit">Manual pit #05 — verified end-to-end with real keypress capture</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">F9 options panel disappeared</a></h3>
+<p class="check"><b>10-second check:</b> It folded into the bottom-left corner arrow of the viewport.</p>
+<p class="dir">Shortest direction: click the small arrow bottom-left, or press F9 again.</p>
+<p class="pit">Manual pit #10 — setting confirmed on 5.2.4</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Addon installed but nothing changed</a></h3>
+<p class="check"><b>10-second check:</b> Installed ≠ enabled. Edit › Preferences › Add-ons, tick the checkbox.</p>
+<p class="dir">Shortest direction: search the addon name in Preferences, enable it, save preferences. On 4.2+/5.x some legacy addons moved to the Extensions platform — check Get Extensions if it's not listed.</p>
+<p class="pit">Manual pit #30 — tested on Blender 5.2.4</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Vertices won't merge / mesh won't weld</a></h3>
+<p class="check"><b>10-second check:</b> Duplicate vertices sitting on top of each other? Edit Mode › A › M › Merge by Distance, threshold 0.0001.</p>
+<p class="dir">Shortest direction: watch the info bar — it reports how many vertices were removed (verified 16 → 8 on a test mesh).</p>
+<p class="pit">Verified tip (2026-11, tested on 5.2.4) — expansion material</p></div>
+
+<h2><span class="fam">Symptom family 5</span>File trouble and safety nets</h2>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Blender file corrupted — won't open</a></h3>
+<p class="check"><b>10-second check:</b> Is there a <code>.blend1</code> file next to it? That's Blender's automatic backup of the previous save.</p>
+<p class="dir">Shortest direction: rename <code>.blend1</code> to <code>.blend</code> and open it. Then raise the backup count in Preferences › Save &amp; Load.</p>
+<p class="pit">Manual pit #28</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Closed Blender without saving — can I recover?</a></h3>
+<p class="check"><b>10-second check:</b> File › Open Recent, or Preferences › Save &amp; Load for the auto-save interval and temp files.</p>
+<p class="dir">Shortest direction: auto-save runs on a timer (default every few minutes) — the newest <code>.blend</code> in the temp folder is your rescue copy.</p>
+<p class="pit">Manual pit #29 — tested on Blender 5.2.4, Windows</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Not enough undo steps in Blender</a></h3>
+<p class="check"><b>10-second check:</b> Default undo history is short. Preferences › System › Undo, raise Steps.</p>
+<p class="dir">Shortest direction: 32 → 128 costs a little memory and buys back your evening.</p>
+<p class="pit">Manual pit #27</p></div>
+
+<div class="entry"><h3><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Export size is wrong / exploded</a></h3>
+<p class="check"><b>10-second check:</b> Did you scale the object in Object Mode without applying it? The viewport shows the scaled look; the exporter reads raw data.</p>
+<p class="dir">Shortest direction: Object › Apply › Scale (Ctrl+A) before export. Works for FBX, glTF, STL alike.</p>
+<p class="pit">Manual pit #13 — one of the most-searched pitfalls in this family</p></div>
+
+<div class="cta">
+  <h2>Found your symptom? Here's the full fix.</h2>
+  <p>Every entry above has a complete fix in the <b>Blender Rescue Manual</b>: exact menu paths, a one-line cause, and the habit that stops it happening again — all 30 verified by automated script on real Blender 5.2.4 LTS.</p>
+  <p>Not sure yet? The <a href="https://pingfengli.gumroad.com/l/blender-rescue-free-sample">free sample chapter</a> includes three complete fixes: #01 (the invisible duplicate), #17 (the grey material), and #22 (the black render).</p>
+  <p><a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Get the full manual — $9 →</a></p>
+</div>
+
+<footer>
+  <p><b>About these claims.</b> Fixes marked as verified were executed by an automated script on Blender 5.2.4 LTS (Windows x64): the pitfall was created, the printed fix applied, and the result asserted (pixel values, mesh data, file state). The verification report ships with the book. Tips labeled "expansion material" were tested on the same machine and are being added to the next book update.</p>
+  <p>Blender Rescue Manual · <a href="https://pingfengli.gumroad.com/l/blender-rescue-manual">Full manual ($9)</a> · <a href="https://pingfengli.gumroad.com/l/blender-rescue-free-sample">Free sample chapter</a> · Support: pingfeng-li@outlook.com</p>
+</footer>
+
+</main>
+</body>
+</html>
