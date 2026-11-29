@@ -14,7 +14,8 @@
     {"@type": "Question", "name": "Why is my Blender render black?", "acceptedAnswer": {"@type": "Answer", "text": "Most often: no light reaches the camera, the camera faces away, or the object has camera visibility off. On Blender 4.x+ also check the World background strength — AgX color management can leave a faint grey, so zero the World strength to get a true black-to-lit result."}},
     {"@type": "Question", "name": "Why did my object disappear in Blender?", "acceptedAnswer": {"@type": "Answer", "text": "Usually it is hidden, not deleted (Alt+H to unhide all), or you are stuck in Local View (press / again to escape), or the view jumped far from it (use View > Frame Selected)."}},
     {"@type": "Question", "name": "Why is my material grey in Blender?", "acceptedAnswer": {"@type": "Answer", "text": "The material slot exists but was never assigned to the faces. In Edit Mode select all, open the material slot, and click Assign."}},
-    {"@type": "Question", "name": "Why is my Blender export the wrong size?", "acceptedAnswer": {"@type": "Answer", "text": "Unapplied scale. The object was scaled in Object Mode but the transform was never applied, so exporters read a different size than the viewport. Apply the scale before exporting."}}
+    {"@type": "Question", "name": "Why is my Blender export the wrong size?", "acceptedAnswer": {"@type": "Answer", "text": "Unapplied scale. The object was scaled in Object Mode but the transform was never applied, so exporters read a different size than the viewport. Apply the scale before exporting."}},
+    {"@type": "Question", "name": "Why is my Blender STL export empty (84 bytes)?", "acceptedAnswer": {"@type": "Answer", "text": "In Blender 5.2 the STL exporter defaults to Render evaluation mode, so an object with Render visibility switched off exports as zero triangles (the file is exactly 84 bytes). Switch the exporter's Viewport/Render dropdown to Viewport, or re-enable the object's camera icon in the Outliner. Verified on Blender 5.2.4."}}
   ]
 }
 </script>
@@ -219,6 +220,11 @@
 <p class="check"><b>10-second check:</b> Did you scale the object in Object Mode without applying it? The viewport shows the scaled look; the exporter reads raw data.</p>
 <p class="dir">Shortest direction: Object › Apply › Scale (Ctrl+A) before export. Works for FBX, glTF, STL alike.</p>
 <p class="pit">Manual pit #13 — one of the most-searched pitfalls in this family</p></div>
+
+<div class="entry"><h3>STL export is empty — the file is only 84 bytes</h3>
+<p class="check"><b>10-second check:</b> Check the file size. Exactly 84 bytes means zero triangles — the exporter ran but wrote no geometry. Also check: is the object's camera icon (Render visibility) turned off in the Outliner?</p>
+<p class="dir">Shortest direction: in the STL export dialog, switch the Viewport/Render dropdown to <b>Viewport</b>. Or re-enable the object's camera icon. Blender 5.2 changed the STL exporter's default to Render mode; a render-hidden object exports as an empty file. Verified on 5.2.4: 84 bytes / 0 triangles → 684 bytes / 12 triangles after the fix.</p>
+<p class="pit">Verified tip (2026-11, tested on 5.2.4) — expansion material / Blender 5.x Migration Alert</p></div>
 
 <div class="cta">
   <h2>Found your symptom? Here's the full fix.</h2>
